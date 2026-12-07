@@ -1,0 +1,12 @@
+<DefaultWindow xmlns="https://spacestation14.io"
+            Title="{Loc interval-gate-menu-title}">
+    <BoxContainer Orientation="Vertical" SeparationOverride="4" MinWidth="150">
+        <BoxContainer Orientation="Horizontal">
+            <Label Text="{Loc interval-gate-menu-delay}" />
+            <LineEdit Name="CurrentDelayEditMinutes" MinWidth="32" />
+            <Label Text=":" />
+            <LineEdit Name="CurrentDelayEditSeconds" MinWidth="32" />
+            <Label Text=" (mm:ss)" />
+        </BoxContainer>
+    </BoxContainer>
+</DefaultWindow>

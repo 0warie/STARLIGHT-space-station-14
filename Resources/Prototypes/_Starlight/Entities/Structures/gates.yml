@@ -1,0 +1,38 @@
+- type: entity
+  parent: BaseLogicItem
+  id: IntervalGate
+  name: interval gate
+  description: A logic gate that pulses its output on a set interval while input is HIGH.
+  components:
+  - type: Sprite
+    layers:
+    - state: base
+    - sprite: _Starlight/Objects/Devices/interval_gate.rsi
+      state: interval_gate_off
+      map: [ "enum.IntervalGateLayers.Sand" ]
+  - type: IntervalGate
+  - type: DeviceLinkSink
+    ports:
+    - IntervalGateInput
+  - type: DeviceLinkSource
+    ports:
+    - IntervalGateOutput
+  - type: UserInterface
+    interfaces:
+      enum.IntervalGateUiKey.Key:
+        type: IntervalGateBoundUserInterface
+  - type: ActivatableUI
+    key: enum.IntervalGateUiKey.Key
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.IntervalGateVisuals.Stage:
+        enum.IntervalGateLayers.Sand:
+          -1: { state: interval_gate_off }
+          0: { state: interval_gate_0 }
+          1: { state: interval_gate_1 }
+          2: { state: interval_gate_2 }
+          3: { state: interval_gate_3 }
+          4: { state: interval_gate_4 }
+  - type: Construction
+    node: interval_gate

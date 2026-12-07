@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Made by 0warie (github) for SS14 Starlight, 2026, based on logic gate sprites from Objects/Devices/gates.rsi (Kevin Zheng, modified by deltanedas).",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "interval_gate_off"
+    },
+    {
+      "name": "interval_gate_0"
+    },
+    {
+      "name": "interval_gate_1"
+    },
+    {
+      "name": "interval_gate_2"
+    },
+    {
+      "name": "interval_gate_3"
+    },
+    {
+      "name": "interval_gate_4"
+    }
+  ]
+}

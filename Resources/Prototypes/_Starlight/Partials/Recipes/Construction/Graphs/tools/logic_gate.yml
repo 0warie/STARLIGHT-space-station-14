@@ -1,0 +1,28 @@
+- type: !PartialOnly constructionGraph
+  id: LogicGate
+  graph:
+  - !CombineIndex:1 edges: # node: empty
+    - to: interval_gate
+      steps:
+      - tag: TimerSignalElectronics
+        name: construction-graph-tag-signal-timer-electronics
+        icon:
+          sprite: Objects/Misc/module.rsi
+          state: charger_APC
+        doAfter: 1
+      - material: Cable
+        amount: 2
+        doAfter: 1
+  - node: interval_gate
+    entity: IntervalGate
+    edges:
+    - to: empty
+      steps:
+      - tool: Prying
+        doAfter: 2
+      completed:
+      - !type:SpawnPrototype
+        prototype: SignalTimerElectronics
+      - !type:SpawnPrototype
+        prototype: CableApcStack1
+        amount: 2

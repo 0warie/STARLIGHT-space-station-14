@@ -77,3 +77,8 @@
   id: AirlockCyclerDevice
   name: signal-port-name-airlock-cycler-device
   description: signal-port-description-airlock-cycler-device
+
+- type: sinkPort
+  id: IntervalGateInput
+  name: signal-port-name-logic-input
+  description: signal-port-description-interval-gate-input

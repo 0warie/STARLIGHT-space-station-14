@@ -126,3 +126,8 @@
   name: signal-port-name-airlock-cycler-outlets
   description: signal-port-description-airlock-cycler-outlets
   defaultLinks: [ AirlockCyclerDevice ]
+
+- type: sourcePort
+  id: IntervalGateOutput
+  name: signal-port-name-logic-output
+  description: signal-port-description-interval-gate-output

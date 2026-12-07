@@ -61,3 +61,5 @@ signal-port-name-airlock-cycler-inlets = Inlets
 signal-port-description-airlock-cycler-inlets = Air vents that fill the chamber.
 signal-port-name-airlock-cycler-outlets = Outlets
 signal-port-description-airlock-cycler-outlets = Air vents, scrubbers or pumps that empty the chamber. A small chamber can use one air vent on both ports.
+
+signal-port-description-interval-gate-output = This port is invoked whenever the interval passes.

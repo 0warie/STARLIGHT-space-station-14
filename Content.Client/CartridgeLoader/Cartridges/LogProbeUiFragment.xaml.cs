@@ -21,6 +21,7 @@ public sealed partial class LogProbeUiFragment : BoxContainer
         RobustXamlLoader.Load(this);
 
         PrintButton.OnPressed += _ => OnPrintPressed?.Invoke();
+        InitializeTelecom(); // Starlight-edit: telecom log search
     }
 
     // CD begin - Update to handle both types of data
@@ -30,6 +31,12 @@ public sealed partial class LogProbeUiFragment : BoxContainer
         PrintButton.Disabled = string.IsNullOrEmpty(state.EntityName);
 
         ProbedDeviceContainer.RemoveAllChildren();
+
+        // Starlight-start
+        if (TryShowTelecomLog(state.TelecomLog))
+            return;
+        // Starlight-end
+
         if (state.NanoChatData != null)
         {
             SetupNanoChatView(state.NanoChatData.Value);

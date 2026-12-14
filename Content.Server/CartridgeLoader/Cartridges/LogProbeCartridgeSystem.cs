@@ -59,6 +59,14 @@ public sealed partial class LogProbeCartridgeSystem : EntitySystem // CD - Made 
         }
         // CD end
 
+        // Starlight-start
+        if (TryScanTelecomServer(ent, args, target))
+        {
+            args.InteractEvent.Handled = true;
+            return;
+        }
+        // Starlight-end
+
         if (!TryComp(target, out AccessReaderComponent? accessReaderComponent))
             return;
 
@@ -69,6 +77,7 @@ public sealed partial class LogProbeCartridgeSystem : EntitySystem // CD - Made 
         ent.Comp.EntityName = Name(target);
         ent.Comp.PulledAccessLogs.Clear();
         ent.Comp.ScannedNanoChatData = null; // CD - Clear any previous NanoChat data
+        ent.Comp.PulledTelecomLog = null; // Starlight-edit: clear any previous telecom log
 
         foreach (var accessRecord in accessReaderComponent.AccessLog)
         {
@@ -136,7 +145,7 @@ public sealed partial class LogProbeCartridgeSystem : EntitySystem // CD - Made 
 
     private void UpdateUiState(Entity<LogProbeCartridgeComponent> ent, EntityUid loaderUid)
     {
-        var state = new LogProbeUiState(ent.Comp.EntityName, ent.Comp.PulledAccessLogs, ent.Comp.ScannedNanoChatData); // CD - NanoChat support
+        var state = new LogProbeUiState(ent.Comp.EntityName, ent.Comp.PulledAccessLogs, ent.Comp.ScannedNanoChatData, ent.Comp.PulledTelecomLog); // CD - NanoChat support // Starlight-edit: telecom log
         _cartridge.UpdateCartridgeUiState(loaderUid, state);
     }
 }

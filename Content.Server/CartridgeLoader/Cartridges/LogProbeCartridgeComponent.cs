@@ -1,4 +1,5 @@
 using Content.Shared._CD.CartridgeLoader.Cartridges; // CD
+using Content.Shared._Starlight.Radio;
 using Content.Shared.CartridgeLoader.Cartridges;
 using Content.Shared.Paper;
 using Robust.Shared.Audio;
@@ -54,4 +55,12 @@ public sealed partial class LogProbeCartridgeComponent : Component
     /// </summary>
     [DataField]
     public NanoChatData? ScannedNanoChatData;
+
+    #region Starlight
+    /// <summary>
+    /// The last scanned telecom server log, if any
+    /// </summary>
+    [DataField]
+    public List<MessageRecord>? PulledTelecomLog;
+    #endregion
 }

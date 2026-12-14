@@ -7,6 +7,7 @@ using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Labels.EntitySystems;
 using Content.Shared.Paper;
 using Content.Shared._CD.NanoChat; // CD
+using Content.Shared._Starlight.CartridgeLoader.Cartridges;
 using Content.Shared.Popups;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Timing;
@@ -107,6 +108,10 @@ public sealed partial class LogProbeCartridgeSystem : EntitySystem // CD - Made 
     {
         if (args is LogProbePrintMessage cast)
             PrintLogs(ent, cast.User);
+        // Starlight-start
+        else if (args is LogProbePrintTelecomMessage telecom)
+            PrintTelecomLog(ent, telecom);
+        // Starlight-end
     }
 
     private void PrintLogs(Entity<LogProbeCartridgeComponent> ent, EntityUid user)

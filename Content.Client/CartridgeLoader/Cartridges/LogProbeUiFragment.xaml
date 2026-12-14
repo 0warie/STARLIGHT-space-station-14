@@ -26,6 +26,14 @@
                    Visible="False"/>
             <!-- CD end -->
 
+            <!-- Starlight -->
+            <!-- Search bar, only shown for telecom server logs -->
+            <LineEdit Name="SearchBar"
+                      PlaceHolder="{Loc 'log-probe-search-placeholder'}"
+                      HorizontalExpand="True"
+                      Margin="0 0 0 8"
+                      Visible="False"/>
+
             <!-- CD begin - Adjust column headers -->
             <BoxContainer Orientation="Horizontal">
                 <Label Align="Right" SetWidth="26" ClipText="True" Text="{Loc 'log-probe-label-number'}"/>

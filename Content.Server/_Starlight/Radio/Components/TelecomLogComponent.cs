@@ -1,6 +1,5 @@
 using Content.Server._Starlight.Radio.Systems;
-using Content.Shared.Radio;
-using Robust.Shared.Prototypes;
+using Content.Shared._Starlight.Radio;
 
 namespace Content.Server._Starlight.Radio.Components;
 
@@ -27,16 +26,4 @@ public sealed partial class TelecomLogComponent : Component
     /// </summary>
     [DataField]
     public int TelecomLogLimit = 2048;
-}
-
-[DataDefinition]
-public readonly partial record struct MessageRecord(
-    [property: DataField] TimeSpan MessageTime,
-    [property: DataField] ProtoId<RadioChannelPrototype> Channel,
-    [property: DataField] string Speaker,
-    [property: DataField] string Message)
-{
-    public MessageRecord() : this(TimeSpan.Zero, default, string.Empty, string.Empty)
-    {
-    }
 }

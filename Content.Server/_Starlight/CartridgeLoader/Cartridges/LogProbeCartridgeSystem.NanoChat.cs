@@ -71,6 +71,7 @@ public sealed partial class LogProbeCartridgeSystem
         _popup.PopupCursor(Loc.GetString("log-probe-scan-nanochat", ("card", target)), args.InteractEvent.User);
 
         ent.Comp.PulledAccessLogs.Clear();
+        ent.Comp.PulledTelecomLog = null;
 
         ent.Comp.ScannedNanoChatData = new NanoChatData(
             new Dictionary<uint, NanoChatRecipient>(card.Recipients),

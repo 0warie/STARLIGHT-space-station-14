@@ -1,4 +1,5 @@
 using Content.Shared._CD.CartridgeLoader.Cartridges; // CD
+using Content.Shared._Starlight.Radio;
 using Robust.Shared.Serialization;
 
 namespace Content.Shared.CartridgeLoader.Cartridges;
@@ -21,11 +22,19 @@ public sealed class LogProbeUiState : BoundUserInterfaceState
     /// </summary>
     public NanoChatData? NanoChatData { get; }
 
-    public LogProbeUiState(string entityName, List<PulledAccessLog> pulledLogs, NanoChatData? nanoChatData = null) // CD - NanoChat support
+    #region Starlight
+    /// <summary>
+    /// The telecom server log if a server was scanned, null otherwise
+    /// </summary>
+    public List<MessageRecord>? TelecomLog { get; }
+    #endregion
+
+    public LogProbeUiState(string entityName, List<PulledAccessLog> pulledLogs, NanoChatData? nanoChatData = null, List<MessageRecord>? telecomLog = null) // CD - NanoChat support // Starlight-edit: telecom log
     {
         EntityName = entityName;
         PulledLogs = pulledLogs;
         NanoChatData = nanoChatData; // CD
+        TelecomLog = telecomLog; // Starlight-edit: telecom log
     }
 }
 

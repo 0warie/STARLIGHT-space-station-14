@@ -3,26 +3,19 @@ using Content.Server._Starlight.Radio.Components;
 using Content.Server._Starlight.TextToSpeech;
 using Content.Server.Power.Components;
 using Content.Server.Radio.EntitySystems;
+using Content.Shared._Starlight.Radio;
 using Content.Shared.Chat;
 using Content.Shared.GameTicking;
 using Content.Shared.Radio.Components;
 
 namespace Content.Server._Starlight.Radio.Systems;
 
-/// <summary>
-/// Records radio messages onto every powered telecom server that relays the message's channel.
-/// </summary>
 public sealed partial class TelecomLogSystem : EntitySystem
 {
     [Dependency] private SharedGameTicker _gameTicker = default!;
     [Dependency] private RadioSystem _radio = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-        SubscribeLocalEvent<RadioSpokeEvent>(OnRadioSpoke);
-    }
-
+    [SubscribeLocalEvent]
     private void OnRadioSpoke(RadioSpokeEvent args)
     {
         // Long-range channels skip the telecom server entirely (see RadioSystem.SendRadioMessage).
@@ -44,9 +37,6 @@ public sealed partial class TelecomLogSystem : EntitySystem
         }
     }
 
-    /// <summary>
-    /// Adds a message to the server's log, dropping the oldest once it is full.
-    /// </summary>
     public void AddMessage(Entity<TelecomLogComponent?> ent, MessageRecord record)
     {
         if (!Resolve(ent, ref ent.Comp))
@@ -58,9 +48,6 @@ public sealed partial class TelecomLogSystem : EntitySystem
         ent.Comp.RadioLog.Enqueue(record);
     }
 
-    /// <summary>
-    /// The server's logged messages, oldest first. Empty if it has no log.
-    /// </summary>
     public IReadOnlyCollection<MessageRecord> GetLog(Entity<TelecomLogComponent?> ent)
     {
         return Resolve(ent, ref ent.Comp, false) ? ent.Comp.RadioLog : [];
@@ -71,9 +58,7 @@ public sealed partial class TelecomLogSystem : EntitySystem
         return keys.Channels.Contains(channel) || keys.CustomChannels.Any(c => c.Id == channel);
     }
 
-    /// <summary>
-    /// The name listeners heard, so voice masks and anonymous channels are respected.
-    /// </summary>
+    // The name listeners heard, so voice masks and anonymous channels are respected.
     private string GetSpeakerName(RadioSpokeEvent args)
     {
         if (args.Channel.AnonymousAlias is { } alias)

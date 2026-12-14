@@ -26,14 +26,6 @@
                    Visible="False"/>
             <!-- CD end -->
 
-            <!-- Starlight -->
-            <!-- Search bar, only shown for telecom server logs -->
-            <LineEdit Name="SearchBar"
-                      PlaceHolder="{Loc 'log-probe-search-placeholder'}"
-                      HorizontalExpand="True"
-                      Margin="0 0 0 8"
-                      Visible="False"/>
-
             <!-- CD begin - Adjust column headers -->
             <BoxContainer Orientation="Horizontal">
                 <Label Align="Right" SetWidth="26" ClipText="True" Text="{Loc 'log-probe-label-number'}"/>
@@ -43,11 +35,19 @@
             <!-- CD end -->
         </BoxContainer>
     </PanelContainer>
-    <ScrollContainer VerticalExpand="True" HScrollEnabled="True">
+    <!-- Starlight-edit: named so the telecom view can turn off horizontal scrolling and wrap instead -->
+    <ScrollContainer Name="LogScroll" VerticalExpand="True" HScrollEnabled="True">
         <BoxContainer Orientation="Vertical" Name="ProbedDeviceContainer"/>
     </ScrollContainer>
     <BoxContainer Orientation="Horizontal" Margin="4 8">
         <Button Name="PrintButton" HorizontalAlignment="Left" Text="{Loc 'log-probe-print-button'}" Disabled="True"/>
+        <!-- Starlight -->
+        <!-- Page of telecom messages to show and print -->
+        <BoxContainer Name="PageContainer" Orientation="Horizontal" Visible="False" Margin="8 0 0 0">
+            <Button Name="PrevPageButton" Text="&lt;"/>
+            <Label Name="PageLabel" Margin="6 0 6 0"/>
+            <Button Name="NextPageButton" Text="&gt;"/>
+        </BoxContainer>
         <BoxContainer HorizontalExpand="True"/>
         <Label Name="EntityName" Align="Right"/>
     </BoxContainer>

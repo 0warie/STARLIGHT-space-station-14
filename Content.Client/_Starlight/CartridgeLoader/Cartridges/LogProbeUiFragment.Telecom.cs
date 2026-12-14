@@ -1,4 +1,5 @@
-using Content.Client._CD.CartridgeLoader.Cartridges;
+using Content.Client._Starlight.CartridgeLoader.Cartridges;
+using Content.Shared._Starlight.CartridgeLoader.Cartridges;
 using Content.Shared._Starlight.Radio;
 using Content.Shared.Radio;
 using Robust.Shared.Prototypes;
@@ -10,34 +11,58 @@ public sealed partial class LogProbeUiFragment
 {
     [Dependency] private IPrototypeManager _proto = default!;
 
-    // shortcut: caps rendered rows because every row is a control; virtualize (ListContainer) if people need more on screen.
-    private const int MaxShownTelecomMessages = 200;
+    private const int PageSize = LogProbePrintTelecomMessage.MaxMessages;
+
+    /// <summary>
+    /// Invoked with the current page's message range (1-based, inclusive) when printing a telecom log.
+    /// </summary>
+    public Action<int, int>? OnPrintTelecomPressed;
 
     private List<MessageRecord>? _telecomLog;
+    private int _page = 1;
+
+    private int PageCount => _telecomLog is { Count: > 0 } log ? (log.Count + PageSize - 1) / PageSize : 1;
 
     private void InitializeTelecom()
     {
         IoCManager.InjectDependencies(this);
-        SearchBar.OnTextChanged += _ => DisplayTelecomLog();
+        PrevPageButton.OnPressed += _ => SetPage(_page - 1);
+        NextPageButton.OnPressed += _ => SetPage(_page + 1);
     }
 
     /// <summary>
-    /// Switches the fragment to the telecom view if a server log was scanned; otherwise hides the search bar.
+    /// Switches the fragment to the telecom view if a server log was scanned, starting on the newest page.
     /// </summary>
     private bool TryShowTelecomLog(List<MessageRecord>? log)
     {
         _telecomLog = log;
-        SearchBar.Visible = log != null;
+        PageContainer.Visible = log != null;
+        EntityName.Visible = log == null; // every server has the same long name and it overlaps the page controls
+        LogScroll.HScrollEnabled = log == null; // telecom messages wrap instead
         if (log == null)
             return false;
 
         TitleLabel.Text = Loc.GetString("log-probe-header-telecom");
         ContentLabel.Text = Loc.GetString("log-probe-label-message");
-        CardNumberLabel.Visible = true;
-        PrintButton.Disabled = true; // printing only knows door logs for now
+        CardNumberLabel.Visible = false;
+        PrintButton.Disabled = log.Count == 0;
 
-        DisplayTelecomLog();
+        SetPage(PageCount);
         return true;
+    }
+
+    private void SetPage(int page)
+    {
+        _page = Math.Clamp(page, 1, PageCount);
+        PrevPageButton.Disabled = _page <= 1;
+        NextPageButton.Disabled = _page >= PageCount;
+        PageLabel.Text = Loc.GetString("log-probe-page", ("page", _page), ("total", PageCount));
+        DisplayTelecomLog();
+    }
+
+    private (int From, int To) PageRange()
+    {
+        return ((_page - 1) * PageSize + 1, Math.Min(_page * PageSize, _telecomLog?.Count ?? 0));
     }
 
     private void DisplayTelecomLog()
@@ -47,12 +72,10 @@ public sealed partial class LogProbeUiFragment
 
         ProbedDeviceContainer.RemoveAllChildren();
 
-        // Newest first; rows keep their log position as their number so it stays stable while searching.
-        var search = SearchBar.Text.Trim();
-        var matches = 0;
-        for (var i = _telecomLog.Count - 1; i >= 0; i--)
+        var (from, to) = PageRange();
+        for (var number = from; number <= to; number++)
         {
-            var record = _telecomLog[i];
+            var record = _telecomLog[number - 1];
             var channel = _proto.TryIndex<RadioChannelPrototype>(record.Channel, out var proto)
                 ? proto.LocalizedName
                 : record.Channel.Id;
@@ -62,19 +85,18 @@ public sealed partial class LogProbeUiFragment
                 ("speaker", record.Speaker),
                 ("message", record.Message));
 
-            if (search.Length > 0 && !text.Contains(search, StringComparison.OrdinalIgnoreCase))
-                continue;
-
-            matches++;
-            if (matches > MaxShownTelecomMessages)
-                continue; // keep counting so the label shows the real total
-
             var time = TimeSpan.FromSeconds(Math.Truncate(record.MessageTime.TotalSeconds)).ToString();
-            ProbedDeviceContainer.AddChild(new NanoChatLogEntry(i + 1, time, text));
+            ProbedDeviceContainer.AddChild(new TelecomLogEntry(number, time, text));
         }
+    }
 
-        CardNumberLabel.Text = Loc.GetString("log-probe-telecom-count",
-            ("shown", Math.Min(matches, MaxShownTelecomMessages)),
-            ("total", matches));
+    private bool TryPrintTelecomLog()
+    {
+        if (_telecomLog == null)
+            return false;
+
+        var (from, to) = PageRange();
+        OnPrintTelecomPressed?.Invoke(from, to);
+        return true;
     }
 }

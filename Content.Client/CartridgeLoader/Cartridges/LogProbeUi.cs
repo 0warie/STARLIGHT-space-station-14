@@ -1,6 +1,7 @@
 using Content.Client.UserInterface.Fragments;
 using Content.Shared.CartridgeLoader;
 using Content.Shared.CartridgeLoader.Cartridges;
+using Content.Shared._Starlight.CartridgeLoader.Cartridges;
 using Robust.Client.UserInterface;
 
 namespace Content.Client.CartridgeLoader.Cartridges;
@@ -24,6 +25,11 @@ public sealed partial class LogProbeUi : UIFragment
             var message = new CartridgeUiMessage(ev);
             ui.SendMessage(message);
         };
+
+        // Starlight-start
+        _fragment.OnPrintTelecomPressed += (from, to) =>
+            ui.SendMessage(new CartridgeUiMessage(new LogProbePrintTelecomMessage(from, to)));
+        // Starlight-end
     }
 
     public override void UpdateState(BoundUserInterfaceState state)

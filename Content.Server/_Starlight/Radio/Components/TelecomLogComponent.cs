@@ -1,50 +1,42 @@
-using Robust.Shared.Serialization;
+using Content.Server._Starlight.Radio.Systems;
+using Content.Shared.Radio;
+using Robust.Shared.Prototypes;
 
 namespace Content.Server._Starlight.Radio.Components;
 
+/// <summary>
+/// Stores a transcript of radio messages relayed by this telecom server, for the channels of the keys it holds.
+/// </summary>
+[RegisterComponent, Access(typeof(TelecomLogSystem))]
 public sealed partial class TelecomLogComponent : Component
 {
     /// <summary>
     /// Whether messages are logged.
     /// </summary>
-    [DataField] public bool Enabled = true;
+    [DataField]
+    public bool Enabled = true;
 
     /// <summary>
-    /// A list of stored messages.
+    /// Stored messages, oldest first.
     /// </summary>
-    [DataField] public Queue<MessageRecord> RadioLog = new();
+    [DataField]
+    public Queue<MessageRecord> RadioLog = new();
 
     /// <summary>
     /// A limit on the max size of <see cref="RadioLog"/>
     /// </summary>
     [DataField]
     public int TelecomLogLimit = 2048;
-
 }
 
-[DataDefinition, Serializable, NetSerializable]
+[DataDefinition]
 public readonly partial record struct MessageRecord(
-    [property: DataField, ViewVariables(VVAccess.ReadWrite)]
-    TimeSpan MessageTime,
-    [property: DataField, ViewVariables(VVAccess.ReadWrite)]
-    string Accessor,
-    [property: DataField, ViewVariables(VVAccess.ReadWrite)]
-    string Message
-)
+    [property: DataField] TimeSpan MessageTime,
+    [property: DataField] ProtoId<RadioChannelPrototype> Channel,
+    [property: DataField] string Speaker,
+    [property: DataField] string Message)
 {
-    public MessageRecord() : this(TimeSpan.Zero, string.Empty, string.Empty)
+    public MessageRecord() : this(TimeSpan.Zero, default, string.Empty, string.Empty)
     {
     }
-}
-
-[Serializable, NetSerializable]
-public sealed class TelecomLogComponentState(
-    bool enabled,
-    Queue<MessageRecord> radioLog,
-    int telecomLogLimit)
-    : ComponentState
-{
-    public bool Enabled = enabled;
-    public Queue<MessageRecord> RadioLog = radioLog;
-    public int TelecomLogLimit = telecomLogLimit;
 }

@@ -6,7 +6,7 @@ public sealed partial class RadioSystem
 {
     [Dependency] private SharedGameTicker _ticker = default!;
 
-    private string ObfuscateName(string anonymousAlias, EntityUid source)
+    public string ObfuscateName(string anonymousAlias, EntityUid source) // Starlight - public for TelecomLogSystem
     {
         int hash = HashCode.Combine(source, _ticker.RoundId); // Unique value per character per round
         hash = hash & 0x7FFFFFFF; // Clear sign bit to ensure non-negative

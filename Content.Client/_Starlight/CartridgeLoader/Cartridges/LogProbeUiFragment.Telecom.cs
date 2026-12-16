@@ -25,6 +25,7 @@ public sealed partial class LogProbeUiFragment
         PageContainer.Visible = page != null;
         EntityName.Visible = page == null; // every server has the same long name and it overlaps the page controls
         LogScroll.HScrollEnabled = page == null;
+
         if (page == null)
             return false;
 

@@ -12,6 +12,6 @@ public sealed partial class LogProbeUiEntry : BoxContainer
         RobustXamlLoader.Load(this);
         NumberLabel.Text = numberLabel.ToString();
         TimeLabel.Text = timeText;
-        AccessorLabel.Text = accessorText;
+        AccessorLabel.SetMessage(accessorText); // Starlight-edit: RichTextLabel so it wraps; the string overload doesn't parse markup
     }
 }

@@ -77,7 +77,7 @@ public sealed partial class LogProbeCartridgeSystem : EntitySystem // CD - Made 
         ent.Comp.EntityName = Name(target);
         ent.Comp.PulledAccessLogs.Clear();
         ent.Comp.ScannedNanoChatData = null; // CD - Clear any previous NanoChat data
-        ent.Comp.PulledTelecomLog = null; // Starlight-edit: clear any previous telecom log
+        ent.Comp.PulledTelecomLog = null; // Starlight-edit
 
         foreach (var accessRecord in accessReaderComponent.AccessLog)
         {

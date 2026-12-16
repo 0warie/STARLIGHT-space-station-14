@@ -21,7 +21,7 @@ public sealed partial class LogProbeUiFragment : BoxContainer
         RobustXamlLoader.Load(this);
 
         PrintButton.OnPressed += _ => OnPrintPressed?.Invoke();
-        InitializeTelecom(); // Starlight-edit: telecom log
+        InitializeTelecom(); // Starlight-edit
     }
 
     // CD begin - Update to handle both types of data

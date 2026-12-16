@@ -34,7 +34,7 @@ public sealed class LogProbeUiState : BoundUserInterfaceState
         EntityName = entityName;
         PulledLogs = pulledLogs;
         NanoChatData = nanoChatData; // CD
-        TelecomLog = telecomLog; // Starlight-edit: telecom log
+        TelecomLog = telecomLog; // Starlight-edit
     }
 }
 

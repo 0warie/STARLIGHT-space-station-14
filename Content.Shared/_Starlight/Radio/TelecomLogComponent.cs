@@ -1,12 +1,9 @@
-using Content.Server._Starlight.Radio.Systems;
-using Content.Shared._Starlight.Radio;
-
-namespace Content.Server._Starlight.Radio.Components;
+namespace Content.Shared._Starlight.Radio;
 
 /// <summary>
 /// Radio messages relayed by this telecom server, readable with the LogProbe.
 /// </summary>
-[RegisterComponent, Access(typeof(TelecomLogSystem))]
+[RegisterComponent, Access(typeof(SharedTelecomLogSystem))]
 public sealed partial class TelecomLogComponent : Component
 {
     [DataField]

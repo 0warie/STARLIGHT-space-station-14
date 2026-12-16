@@ -1,5 +1,5 @@
 using System.Text;
-using Content.Server._Starlight.Radio.Components;
+using Content.Shared._Starlight.Radio;
 using Content.Server._Starlight.Radio.Systems;
 using Content.Shared._Starlight.CartridgeLoader.Cartridges;
 using Content.Shared.CartridgeLoader;

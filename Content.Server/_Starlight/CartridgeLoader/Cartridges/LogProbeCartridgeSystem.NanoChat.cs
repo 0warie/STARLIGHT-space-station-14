@@ -72,7 +72,7 @@ public sealed partial class LogProbeCartridgeSystem
 
         ent.Comp.EntityName = Name(target);
         ent.Comp.PulledAccessLogs.Clear();
-        ent.Comp.PulledTelecomLog = null;
+        ent.Comp.PulledTelecomLogs = null;
 
         ent.Comp.ScannedNanoChatData = new NanoChatData(
             new Dictionary<uint, NanoChatRecipient>(card.Recipients),

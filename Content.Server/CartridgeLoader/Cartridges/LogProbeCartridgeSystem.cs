@@ -7,6 +7,8 @@ using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Labels.EntitySystems;
 using Content.Shared.Paper;
 using Content.Shared._CD.NanoChat; // CD
+using Content.Shared._Starlight.Radio;
+using Content.Shared._Starlight.CartridgeLoader.Cartridges;
 using Content.Shared.Popups;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Timing;
@@ -60,8 +62,9 @@ public sealed partial class LogProbeCartridgeSystem : EntitySystem // CD - Made 
         // CD end
 
         // Starlight-start
-        if (TryScanTelecomServer(ent, args, target))
+        if (TryComp<TelecomLogComponent>(target, out var telecomLog))
         {
+            ScanTelecomServer(ent, args, target, telecomLog);
             args.InteractEvent.Handled = true;
             return;
         }
@@ -77,7 +80,7 @@ public sealed partial class LogProbeCartridgeSystem : EntitySystem // CD - Made 
         ent.Comp.EntityName = Name(target);
         ent.Comp.PulledAccessLogs.Clear();
         ent.Comp.ScannedNanoChatData = null; // CD - Clear any previous NanoChat data
-        ent.Comp.PulledTelecomLog = null; // Starlight-edit
+        ent.Comp.PulledTelecomLogs = null; // Starlight-edit
 
         foreach (var accessRecord in accessReaderComponent.AccessLog)
         {
@@ -105,17 +108,24 @@ public sealed partial class LogProbeCartridgeSystem : EntitySystem // CD - Made 
 
     private void OnMessage(Entity<LogProbeCartridgeComponent> ent, ref CartridgeMessageEvent args)
     {
-        // Starlight-start
-        if (TryHandleTelecomMessage(ent, args))
-            return;
-        // Starlight-end
-
         if (args is LogProbePrintMessage cast)
             PrintLogs(ent, cast.User);
+        // Starlight-start
+        else if (args is LogProbeTelecomPageMessage page)
+            SetTelecomPage(ent, page.Page, GetEntity(args.LoaderUid));
+        // Starlight-end
     }
 
     private void PrintLogs(Entity<LogProbeCartridgeComponent> ent, EntityUid user)
     {
+        // Starlight-start
+        if (ent.Comp.PulledTelecomLogs != null)
+        {
+            PrintTelecomLog(ent, user);
+            return;
+        }
+        // Starlight-end
+
         if (string.IsNullOrEmpty(ent.Comp.EntityName))
             return;
 

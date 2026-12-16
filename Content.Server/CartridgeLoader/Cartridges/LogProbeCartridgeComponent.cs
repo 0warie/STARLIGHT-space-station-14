@@ -61,10 +61,10 @@ public sealed partial class LogProbeCartridgeComponent : Component
     /// The last scanned telecom server log, if any
     /// </summary>
     [DataField]
-    public List<MessageRecord>? PulledTelecomLog;
+    public List<MessageRecord>? PulledTelecomLogs;
 
     /// <summary>
-    /// The 1-based page of <see cref="PulledTelecomLog"/> shown and printed
+    /// The page of <see cref="PulledTelecomLogs"/> shown and printed. Page 1 holds the oldest messages
     /// </summary>
     [DataField]
     public int TelecomPage = 1;

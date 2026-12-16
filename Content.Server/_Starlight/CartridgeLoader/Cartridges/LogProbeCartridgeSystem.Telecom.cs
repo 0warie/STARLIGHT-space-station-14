@@ -74,7 +74,7 @@ public sealed partial class LogProbeCartridgeSystem
 
         ent.Comp.NextPrintAllowed = _timing.CurTime + ent.Comp.PrintCooldown;
 
-        var paper = Spawn(ent.Comp.PaperPrototype, _transform.GetMapCoordinates(user));
+        var paper = Spawn(ent.Comp.TelecomPaperPrototype, _transform.GetMapCoordinates(user));
         _label.Label(paper, ent.Comp.EntityName);
         _audio.PlayEntity(ent.Comp.PrintSound, user, paper);
         _hands.PickupOrDrop(user, paper, checkActionBlocker: false);

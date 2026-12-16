@@ -32,7 +32,6 @@ public sealed partial class LogProbeUiFragment
         TitleLabel.Text = Loc.GetString("log-probe-header-telecom");
         ContentLabel.Text = Loc.GetString("log-probe-label-message");
         CardNumberLabel.Visible = false;
-        PrintButton.Disabled = page.Messages.Count == 0;
 
         _telecomPage = page.Page;
         PrevPageButton.Disabled = page.Page <= 1;

@@ -1,4 +1,3 @@
-using Content.Client._Starlight.CartridgeLoader.Cartridges;
 using Content.Shared._Starlight.CartridgeLoader.Cartridges;
 using Robust.Shared.Prototypes;
 
@@ -24,7 +23,6 @@ public sealed partial class LogProbeUiFragment
     {
         PageContainer.Visible = page != null;
         EntityName.Visible = page == null; // every server has the same long name and it overlaps the page controls
-        LogScroll.HScrollEnabled = page == null;
 
         if (page == null)
             return false;
@@ -41,7 +39,7 @@ public sealed partial class LogProbeUiFragment
         for (var i = 0; i < page.Messages.Count; i++)
         {
             var record = page.Messages[i];
-            ProbedDeviceContainer.AddChild(new TelecomLogEntry(page.FirstNumber + i, record.FormatTime(), record.FormatText(_proto)));
+            ProbedDeviceContainer.AddChild(new LogProbeUiEntry(page.FirstNumber + i, record.FormatTime(), record.FormatText(_proto)));
         }
 
         return true;

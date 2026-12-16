@@ -1,18 +1,14 @@
-using Content.Server._Starlight.Radio.Components;
 using Content.Server._Starlight.TextToSpeech;
 using Content.Server.Power.Components;
 using Content.Shared._Starlight.Radio;
-using Content.Shared.Emag.Systems;
 using Content.Shared.GameTicking;
 using Content.Shared.Radio.Components;
 
 namespace Content.Server._Starlight.Radio.Systems;
 
-public sealed partial class TelecomLogSystem : EntitySystem
+public sealed partial class TelecomLogSystem : SharedTelecomLogSystem
 {
     [Dependency] private SharedGameTicker _gameTicker = default!;
-    [Dependency] private SharedAppearanceSystem _appearance = default!;
-    [Dependency] private EmagSystem _emag = default!;
 
     [SubscribeLocalEvent]
     private void OnRadioSpoke(RadioSpokeEvent args)
@@ -36,19 +32,6 @@ public sealed partial class TelecomLogSystem : EntitySystem
             record ??= new MessageRecord(_gameTicker.RoundDuration(), args.Channel.ID, args.Speaker, args.Message.Text);
             AddMessage((uid, log), record.Value);
         }
-    }
-
-    [SubscribeLocalEvent]
-    private void OnEmagged(Entity<TelecomLogComponent> ent, ref GotEmaggedEvent args)
-    {
-        if (!_emag.CompareFlag(args.Type, EmagType.Interaction)
-            || _emag.CheckFlag(ent, EmagType.Interaction))
-            return;
-
-        ent.Comp.Enabled = false;
-        ent.Comp.RadioLog.Clear();
-        _appearance.SetData(ent, TelecomLogVisuals.Emagged, true);
-        args.Handled = true;
     }
 
     public void AddMessage(Entity<TelecomLogComponent?> ent, MessageRecord record)

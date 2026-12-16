@@ -69,7 +69,7 @@ public sealed partial class LogProbeCartridgeSystem
 
     private void PrintTelecomLog(Entity<LogProbeCartridgeComponent> ent, EntityUid user)
     {
-        if (GetTelecomPage(ent.Comp) is not { Messages.Count: > 0 } page || _timing.CurTime < ent.Comp.NextPrintAllowed)
+        if (GetTelecomPage(ent.Comp) is not { } page || _timing.CurTime < ent.Comp.NextPrintAllowed)
             return;
 
         ent.Comp.NextPrintAllowed = _timing.CurTime + ent.Comp.PrintCooldown;
@@ -84,7 +84,8 @@ public sealed partial class LogProbeCartridgeSystem
 
         var builder = new StringBuilder();
         builder.AppendLine(Loc.GetString("log-probe-printout-device", ("name", ent.Comp.EntityName)));
-        builder.AppendLine(Loc.GetString("log-probe-printout-radio-header", ("from", from), ("to", to)));
+        if (page.Messages.Count > 0) // an empty log would read "#1 to #0"
+            builder.AppendLine(Loc.GetString("log-probe-printout-radio-header", ("from", from), ("to", to)));
         for (var i = 0; i < page.Messages.Count; i++)
         {
             var record = page.Messages[i];

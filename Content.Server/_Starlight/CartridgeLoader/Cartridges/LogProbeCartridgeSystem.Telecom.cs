@@ -1,10 +1,7 @@
-using System.Linq;
 using System.Text;
-using Content.Server._Starlight.Language;
 using Content.Server._Starlight.Radio.Components;
 using Content.Server._Starlight.Radio.Systems;
 using Content.Shared._Starlight.CartridgeLoader.Cartridges;
-using Content.Shared._Starlight.Radio;
 using Content.Shared.CartridgeLoader;
 using Content.Shared.CartridgeLoader.Cartridges;
 using Content.Shared.Database;
@@ -19,7 +16,6 @@ public sealed partial class LogProbeCartridgeSystem
 {
     [Dependency] private IPrototypeManager _proto = default!;
     [Dependency] private TelecomLogSystem _telecomLog = default!;
-    [Dependency] private LanguageSystem _language = default!;
 
     private bool TryScanTelecomServer(Entity<LogProbeCartridgeComponent> ent, CartridgeAfterInteractEvent args, EntityUid target)
     {
@@ -32,20 +28,11 @@ public sealed partial class LogProbeCartridgeSystem
         ent.Comp.EntityName = Name(target);
         ent.Comp.PulledAccessLogs.Clear();
         ent.Comp.ScannedNanoChatData = null;
-        ent.Comp.PulledTelecomLog = [.. _telecomLog.GetLog((target, log)).Select(r => AsHeardBy(args.InteractEvent.User, r))];
+        ent.Comp.PulledTelecomLog = [.. _telecomLog.GetLog((target, log))];
         ent.Comp.TelecomPage = int.MaxValue; // start on the newest page; GetTelecomPage clamps it
 
         UpdateUiState(ent, args.Loader);
         return true;
-    }
-
-    // Messages in a language the scanner doesn't understand come out garbled, as they did over the radio.
-    private MessageRecord AsHeardBy(EntityUid user, MessageRecord record)
-    {
-        if (_language.CanUnderstand(user, record.Language) || _language.GetLanguagePrototype(record.Language) is not { } language)
-            return record;
-
-        return record with { Message = _language.ObfuscateSpeech(record.Message, language) };
     }
 
     private bool TryHandleTelecomMessage(Entity<LogProbeCartridgeComponent> ent, CartridgeMessageEvent args)

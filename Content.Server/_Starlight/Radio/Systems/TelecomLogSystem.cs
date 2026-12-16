@@ -33,7 +33,7 @@ public sealed partial class TelecomLogSystem : EntitySystem
             if (!log.Enabled || !power.Powered || xform.MapID != mapId || !keys.Channels.Contains(args.Channel.ID))
                 continue;
 
-            record ??= new MessageRecord(_gameTicker.RoundDuration(), args.Channel.ID, args.Speaker, args.Message.Text, args.Language.ID);
+            record ??= new MessageRecord(_gameTicker.RoundDuration(), args.Channel.ID, args.Speaker, args.Message.Text);
             AddMessage((uid, log), record.Value);
         }
     }

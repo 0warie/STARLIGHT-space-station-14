@@ -12,7 +12,7 @@ public sealed class TelecomLogPage(List<MessageRecord> messages, int firstNumber
     public readonly List<MessageRecord> Messages = messages;
 
     /// <summary>
-    /// The 1-based log number of <see cref="Messages"/>[0].
+    /// The log number shown for the first message on this page, e.g. 31 on page 2.
     /// </summary>
     public readonly int FirstNumber = firstNumber;
 

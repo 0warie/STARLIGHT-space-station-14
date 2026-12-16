@@ -3,7 +3,6 @@ using Content.Shared._Starlight.Radio;
 using Content.Server._Starlight.Radio.Systems;
 using Content.Shared._Starlight.CartridgeLoader.Cartridges;
 using Content.Shared.CartridgeLoader;
-using Content.Shared.CartridgeLoader.Cartridges;
 using Content.Shared.Database;
 using Content.Shared.Paper;
 using Robust.Shared.Prototypes;
@@ -17,46 +16,32 @@ public sealed partial class LogProbeCartridgeSystem
     [Dependency] private IPrototypeManager _proto = default!;
     [Dependency] private TelecomLogSystem _telecomLog = default!;
 
-    private bool TryScanTelecomServer(Entity<LogProbeCartridgeComponent> ent, CartridgeAfterInteractEvent args, EntityUid target)
+    private void ScanTelecomServer(Entity<LogProbeCartridgeComponent> ent, CartridgeAfterInteractEvent args, EntityUid target, TelecomLogComponent log)
     {
-        if (!TryComp<TelecomLogComponent>(target, out var log))
-            return false;
-
         _audio.PlayEntity(ent.Comp.SoundScan, args.InteractEvent.User, target);
         _popup.PopupCursor(Loc.GetString("log-probe-scan", ("device", target)), args.InteractEvent.User);
 
         ent.Comp.EntityName = Name(target);
         ent.Comp.PulledAccessLogs.Clear();
         ent.Comp.ScannedNanoChatData = null;
-        ent.Comp.PulledTelecomLog = [.. _telecomLog.GetLog((target, log))];
+        ent.Comp.PulledTelecomLogs = [.. _telecomLog.GetLog((target, log))];
         ent.Comp.TelecomPage = int.MaxValue; // start on the newest page; GetTelecomPage clamps it
 
         UpdateUiState(ent, args.Loader);
-        return true;
     }
 
-    private bool TryHandleTelecomMessage(Entity<LogProbeCartridgeComponent> ent, CartridgeMessageEvent args)
+    private void SetTelecomPage(Entity<LogProbeCartridgeComponent> ent, int page, EntityUid loaderUid)
     {
-        if (ent.Comp.PulledTelecomLog == null)
-            return false;
+        if (ent.Comp.PulledTelecomLogs == null)
+            return;
 
-        switch (args)
-        {
-            case LogProbeTelecomPageMessage page:
-                ent.Comp.TelecomPage = page.Page;
-                UpdateUiState(ent, GetEntity(args.LoaderUid));
-                return true;
-            case LogProbePrintMessage:
-                PrintTelecomLog(ent, args.User);
-                return true;
-            default:
-                return false;
-        }
+        ent.Comp.TelecomPage = page;
+        UpdateUiState(ent, loaderUid);
     }
 
     private TelecomLogPage? GetTelecomPage(LogProbeCartridgeComponent comp)
     {
-        if (comp.PulledTelecomLog is not { } log)
+        if (comp.PulledTelecomLogs is not { } log)
             return null;
 
         var pageCount = Math.Max(1, (log.Count + TelecomLogPage.PageSize - 1) / TelecomLogPage.PageSize);

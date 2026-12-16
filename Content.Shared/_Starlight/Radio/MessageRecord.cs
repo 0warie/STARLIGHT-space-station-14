@@ -1,5 +1,3 @@
-using Content.Shared._Starlight.Language;
-using Content.Shared._Starlight.Language.Systems;
 using Content.Shared.Radio;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization;
@@ -14,10 +12,9 @@ public readonly partial record struct MessageRecord(
     [property: DataField] TimeSpan MessageTime,
     [property: DataField] ProtoId<RadioChannelPrototype> Channel,
     [property: DataField] string Speaker,
-    [property: DataField] string Message,
-    [property: DataField] ProtoId<LanguagePrototype> Language)
+    [property: DataField] string Message)
 {
-    public MessageRecord() : this(TimeSpan.Zero, default, string.Empty, string.Empty, SharedLanguageSystem.UniversalPrototype)
+    public MessageRecord() : this(TimeSpan.Zero, default, string.Empty, string.Empty)
     {
     }
 

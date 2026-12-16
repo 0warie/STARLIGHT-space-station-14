@@ -41,12 +41,13 @@
     </ScrollContainer>
     <BoxContainer Orientation="Horizontal" Margin="4 8">
         <Button Name="PrintButton" HorizontalAlignment="Left" Text="{Loc 'log-probe-print-button'}" Disabled="True"/>
-        <!-- Starlight -->
+        <!-- Starlight-start: telecom log pages -->
         <BoxContainer Name="PageContainer" Orientation="Horizontal" Visible="False" Margin="8 0 0 0">
             <Button Name="PrevPageButton" Text="&lt;"/>
             <Label Name="PageLabel" Margin="6 0 6 0"/>
             <Button Name="NextPageButton" Text="&gt;"/>
         </BoxContainer>
+        <!-- Starlight-end -->
         <BoxContainer HorizontalExpand="True"/>
         <Label Name="EntityName" Align="Right"/>
     </BoxContainer>

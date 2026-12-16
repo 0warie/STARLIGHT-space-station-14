@@ -70,6 +70,7 @@ public sealed partial class LogProbeCartridgeSystem
             new AudioParams { Variation = 0.25f });
         _popup.PopupCursor(Loc.GetString("log-probe-scan-nanochat", ("card", target)), args.InteractEvent.User);
 
+        ent.Comp.EntityName = Name(target);
         ent.Comp.PulledAccessLogs.Clear();
         ent.Comp.PulledTelecomLog = null;
 

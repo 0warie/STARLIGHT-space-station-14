@@ -68,5 +68,11 @@ public sealed partial class LogProbeCartridgeComponent : Component
     /// </summary>
     [DataField]
     public int TelecomPage = 1;
+
+    /// <summary>
+    /// Paper to spawn when printing a telecom log
+    /// </summary>
+    [DataField]
+    public EntProtoId<PaperComponent> TelecomPaperPrototype = "PaperTelecomLogs";
     #endregion
 }

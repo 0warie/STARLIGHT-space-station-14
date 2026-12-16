@@ -7,6 +7,6 @@
   - type: TelecomLog
   - type: GenericVisualizer
     visuals:
-      enum.TelecomLogVisuals.Emagged: # set by TelecomLogSystem; the layer's visibility still follows power
+      enum.TelecomLogVisuals.Emagged:
         telecom-on:
           True: { sprite: _Starlight/Structures/Machines/telecomms.rsi, state: telecom-on-emagged }

@@ -20,8 +20,8 @@ public sealed partial class LogProbeUiFragment : BoxContainer
     {
         RobustXamlLoader.Load(this);
 
-        PrintButton.OnPressed += _ => { if (!TryPrintTelecomLog()) OnPrintPressed?.Invoke(); }; // Starlight-edit: telecom logs print their selected range
-        InitializeTelecom(); // Starlight-edit: telecom log search
+        PrintButton.OnPressed += _ => OnPrintPressed?.Invoke();
+        InitializeTelecom(); // Starlight-edit: telecom log
     }
 
     // CD begin - Update to handle both types of data

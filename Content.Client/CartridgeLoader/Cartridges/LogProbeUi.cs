@@ -27,8 +27,8 @@ public sealed partial class LogProbeUi : UIFragment
         };
 
         // Starlight-start
-        _fragment.OnPrintTelecomPressed += (from, to) =>
-            ui.SendMessage(new CartridgeUiMessage(new LogProbePrintTelecomMessage(from, to)));
+        _fragment.OnTelecomPageRequested += page =>
+            ui.SendMessage(new CartridgeUiMessage(new LogProbeTelecomPageMessage(page)));
         // Starlight-end
     }
 

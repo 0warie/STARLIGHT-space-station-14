@@ -150,6 +150,7 @@ public sealed partial class RadioSystem : EntitySystem
             name = entityName;
         if (name == null)
             name = string.Empty;
+        var rawName = name; // Starlight-edit: unescaped copy for RadioSpokeEvent.Speaker
         name = FormattedMessage.EscapeText(name);
 
         // Starlight
@@ -261,6 +262,8 @@ public sealed partial class RadioSystem : EntitySystem
             {
                 Channel = channel,
                 Source = messageSource,
+                RadioSource = radioSource,
+                Speaker = channel.AnonymousAlias is not null ? selectedName : rawName,
                 Message = message,
                 Language = language,
                 SuppressTTS = suppressTTS,

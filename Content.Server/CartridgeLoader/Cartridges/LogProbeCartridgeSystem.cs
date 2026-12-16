@@ -7,7 +7,6 @@ using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Labels.EntitySystems;
 using Content.Shared.Paper;
 using Content.Shared._CD.NanoChat; // CD
-using Content.Shared._Starlight.CartridgeLoader.Cartridges;
 using Content.Shared.Popups;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Timing;
@@ -106,12 +105,13 @@ public sealed partial class LogProbeCartridgeSystem : EntitySystem // CD - Made 
 
     private void OnMessage(Entity<LogProbeCartridgeComponent> ent, ref CartridgeMessageEvent args)
     {
+        // Starlight-start
+        if (TryHandleTelecomMessage(ent, args))
+            return;
+        // Starlight-end
+
         if (args is LogProbePrintMessage cast)
             PrintLogs(ent, cast.User);
-        // Starlight-start
-        else if (args is LogProbePrintTelecomMessage telecom)
-            PrintTelecomLog(ent, telecom);
-        // Starlight-end
     }
 
     private void PrintLogs(Entity<LogProbeCartridgeComponent> ent, EntityUid user)
@@ -150,7 +150,7 @@ public sealed partial class LogProbeCartridgeSystem : EntitySystem // CD - Made 
 
     private void UpdateUiState(Entity<LogProbeCartridgeComponent> ent, EntityUid loaderUid)
     {
-        var state = new LogProbeUiState(ent.Comp.EntityName, ent.Comp.PulledAccessLogs, ent.Comp.ScannedNanoChatData, ent.Comp.PulledTelecomLog); // CD - NanoChat support // Starlight-edit: telecom log
+        var state = new LogProbeUiState(ent.Comp.EntityName, ent.Comp.PulledAccessLogs, ent.Comp.ScannedNanoChatData, GetTelecomPage(ent.Comp)); // CD - NanoChat support // Starlight-edit: telecom log
         _cartridge.UpdateCartridgeUiState(loaderUid, state);
     }
 }

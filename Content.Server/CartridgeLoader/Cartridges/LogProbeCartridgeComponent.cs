@@ -62,5 +62,11 @@ public sealed partial class LogProbeCartridgeComponent : Component
     /// </summary>
     [DataField]
     public List<MessageRecord>? PulledTelecomLog;
+
+    /// <summary>
+    /// The 1-based page of <see cref="PulledTelecomLog"/> shown and printed
+    /// </summary>
+    [DataField]
+    public int TelecomPage = 1;
     #endregion
 }

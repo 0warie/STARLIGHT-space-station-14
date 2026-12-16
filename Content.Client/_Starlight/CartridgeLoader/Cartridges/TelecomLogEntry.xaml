@@ -13,7 +13,6 @@
                SetWidth="100"
                VerticalAlignment="Top"
                ClipText="True"/>
-        <!-- RichTextLabel because Label can't wrap -->
         <RichTextLabel Name="MessageLabel"
                        HorizontalExpand="True"/>
     </BoxContainer>

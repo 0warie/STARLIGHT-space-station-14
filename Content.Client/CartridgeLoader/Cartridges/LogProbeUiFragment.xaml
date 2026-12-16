@@ -35,14 +35,13 @@
             <!-- CD end -->
         </BoxContainer>
     </PanelContainer>
-    <!-- Starlight-edit: named so the telecom view can turn off horizontal scrolling and wrap instead -->
+    <!-- Starlight-edit: named for the telecom view -->
     <ScrollContainer Name="LogScroll" VerticalExpand="True" HScrollEnabled="True">
         <BoxContainer Orientation="Vertical" Name="ProbedDeviceContainer"/>
     </ScrollContainer>
     <BoxContainer Orientation="Horizontal" Margin="4 8">
         <Button Name="PrintButton" HorizontalAlignment="Left" Text="{Loc 'log-probe-print-button'}" Disabled="True"/>
         <!-- Starlight -->
-        <!-- Page of telecom messages to show and print -->
         <BoxContainer Name="PageContainer" Orientation="Horizontal" Visible="False" Margin="8 0 0 0">
             <Button Name="PrevPageButton" Text="&lt;"/>
             <Label Name="PageLabel" Margin="6 0 6 0"/>

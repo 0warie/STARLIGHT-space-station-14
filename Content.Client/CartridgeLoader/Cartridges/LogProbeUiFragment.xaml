@@ -35,13 +35,13 @@
             <!-- CD end -->
         </BoxContainer>
     </PanelContainer>
-    <!-- Starlight-edit: rows wrap instead of scrolling sideways -->
+    <!-- Starlight-edit -->
     <ScrollContainer VerticalExpand="True" HScrollEnabled="False">
         <BoxContainer Orientation="Vertical" Name="ProbedDeviceContainer"/>
     </ScrollContainer>
     <BoxContainer Orientation="Horizontal" Margin="4 8">
         <Button Name="PrintButton" HorizontalAlignment="Left" Text="{Loc 'log-probe-print-button'}" Disabled="True"/>
-        <!-- Starlight-start: telecom log pages -->
+        <!-- Starlight-start -->
         <BoxContainer Name="PageContainer" Orientation="Horizontal" Visible="False" Margin="8 0 0 0">
             <Button Name="PrevPageButton" Text="&lt;"/>
             <Label Name="PageLabel" Margin="6 0 6 0"/>

@@ -90,4 +90,4 @@
   name: radio logs
   components:
   - type: PaperVisuals
-    maxWritableArea: 368.0, 0.0 # no height limit, so a page of messages isn't squashed
+    maxWritableArea: 368.0, 0.0

@@ -101,7 +101,7 @@ public sealed partial class LogProbeUiFragment : BoxContainer
                     ("recipient", $"#{data.CardNumber:D4}"),
                     ("content", msg.Content));
 
-                var entry = new LogProbeUiEntry( // Starlight-edit: wraps
+                var entry = new LogProbeUiEntry( // Starlight-edit
                     count,
                     TimeSpan.FromSeconds(Math.Truncate(msg.Timestamp.TotalSeconds)).ToString(),
                     messageText);
@@ -122,7 +122,7 @@ public sealed partial class LogProbeUiFragment : BoxContainer
                     ("recipient", $"#{partnerId:D4}"),
                     ("content", msg.Content));
 
-                var entry = new LogProbeUiEntry( // Starlight-edit: wraps
+                var entry = new LogProbeUiEntry( // Starlight-edit
                     count,
                     TimeSpan.FromSeconds(Math.Truncate(msg.Timestamp.TotalSeconds)).ToString(),
                     messageText);

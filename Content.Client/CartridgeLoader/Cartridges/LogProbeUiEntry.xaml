@@ -3,7 +3,7 @@
               Margin="4"
               Orientation="Vertical">
     <BoxContainer Orientation="Horizontal">
-        <!-- Starlight-start: top-aligned, and the last column wraps -->
+        <!-- Starlight-start -->
         <Label Name="NumberLabel"
                Align="Right"
                SetWidth="26"

@@ -13,16 +13,13 @@ public sealed partial class TelecomLogSystem : SharedTelecomLogSystem
     [SubscribeLocalEvent]
     private void OnRadioSpoke(RadioSpokeEvent args)
     {
-        // Long-range channels never go through a telecom server. Telecom-exempt radios (intercoms, handhelds) are still
-        // logged: a server holding the key hears the channel like any headset does.
+        // Long-range channels don't go through telecom servers
         if (args.Channel.LongRange)
             return;
 
         var mapId = Transform(args.RadioSource).MapID;
         MessageRecord? record = null;
 
-        // Same conditions as RadioSystem.HasActiveServer: same map, powered, holds the channel's key.
-        // Custom channels are skipped: SendCustomRadioMessage never raises RadioSpokeEvent.
         var query = EntityQueryEnumerator<TelecomLogComponent, EncryptionKeyHolderComponent, ApcPowerReceiverComponent, TransformComponent>();
         while (query.MoveNext(out var uid, out var log, out var keys, out var power, out var xform))
         {

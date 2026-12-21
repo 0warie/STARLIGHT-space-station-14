@@ -1,6 +1,5 @@
 using System.Text;
 using Content.Shared._Starlight.Radio;
-using Content.Server._Starlight.Radio.Systems;
 using Content.Shared._Starlight.CartridgeLoader.Cartridges;
 using Content.Shared.CartridgeLoader;
 using Content.Shared.Database;
@@ -14,7 +13,6 @@ namespace Content.Server.CartridgeLoader.Cartridges;
 public sealed partial class LogProbeCartridgeSystem
 {
     [Dependency] private IPrototypeManager _proto = default!;
-    [Dependency] private TelecomLogSystem _telecomLog = default!;
 
     private void ScanTelecomServer(Entity<LogProbeCartridgeComponent> ent, CartridgeAfterInteractEvent args, EntityUid target, TelecomLogComponent log)
     {
@@ -24,8 +22,8 @@ public sealed partial class LogProbeCartridgeSystem
         ent.Comp.EntityName = Name(target);
         ent.Comp.PulledAccessLogs.Clear();
         ent.Comp.ScannedNanoChatData = null;
-        ent.Comp.PulledTelecomLogs = [.. _telecomLog.GetLog((target, log))];
-        ent.Comp.TelecomPage = int.MaxValue; // start on the newest page; GetTelecomPage clamps it
+        ent.Comp.PulledTelecomLogs = [.. log.RadioLog];
+        ent.Comp.TelecomPage = int.MaxValue; // start on the newest page; GetTelecomPage() clamps it
 
         UpdateUiState(ent, args.Loader);
     }

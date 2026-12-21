@@ -31,19 +31,11 @@ public sealed partial class TelecomLogSystem : SharedTelecomLogSystem
         }
     }
 
-    public void AddMessage(Entity<TelecomLogComponent?> ent, MessageRecord record)
+    private void AddMessage(Entity<TelecomLogComponent> ent, MessageRecord record)
     {
-        if (!Resolve(ent, ref ent.Comp))
-            return;
-
         if (ent.Comp.RadioLog.Count >= ent.Comp.TelecomLogLimit)
             ent.Comp.RadioLog.Dequeue();
 
         ent.Comp.RadioLog.Enqueue(record);
-    }
-
-    public IReadOnlyCollection<MessageRecord> GetLog(Entity<TelecomLogComponent?> ent)
-    {
-        return Resolve(ent, ref ent.Comp, false) ? ent.Comp.RadioLog : [];
     }
 }
